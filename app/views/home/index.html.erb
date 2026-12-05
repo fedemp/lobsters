@@ -25,13 +25,12 @@
   around .negative_1 in CSS (introduced same commit as this comment).
 %>
 <li id="story_<%= story.short_id %>" data-shortid="<%= story.short_id %>"
-class="story <%= story.current_upvoted? ? "upvoted" : "" %>
+class="story story_liner h-entry<%= story.current_upvoted? ? "upvoted" : "" %>
 <%= story.current_flagged? ? "flagged" : "" %>
 <%= story.negativity_class %>
 <%= story.is_hidden_by_cur_user ? "hidden" : "" %>
 <%= story.is_saved_by_cur_user ? "saved" : "" %>
 <%= story.is_deleted? ? "deleted" : "" %>">
-<div class="story_liner h-entry">
   <div class="voters">
     <%= link_to (story.show_score_to_user?(@user) ? story.score : '~'),
                 (@user ? '': login_path), :class => "upvoter" %>
@@ -156,10 +155,9 @@ class="story <%= story.current_upvoted? ? "upvoted" : "" %>
       <% end %>
     </div>
   </div>
-</div>
-<a href="<%= Routes.title_path story %>" class="mobile_comments <%= story.comments_count == 0 ? "zero" : "" %>" style="display: none;">
-  <span><%= story.comments_count %></span>
-</a>
+  <a href="<%= Routes.title_path story %>" class="mobile_comments <%= story.comments_count == 0 ? "zero" : "" %>">
+    <span><%= story.comments_count %></span>
+  </a>
 </li>
 
 <%#/heinous_inline_partial(stories/_listdetail.html.erb)%>
